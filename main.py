@@ -5,6 +5,7 @@ import logging
 
 from pyrogram import Client, filters, idle
 from pyrogram.types import BotCommand
+from pytgcalls import PyTgCalls
 
 logging.basicConfig(level=logging.INFO)
 
@@ -19,31 +20,20 @@ app = Client(
     bot_token=BOT_TOKEN
 )
 
-COMMANDS = [
-    BotCommand("start", "Start Music Bot"),
-    BotCommand("play", "Play a song"),
-    BotCommand("pause", "Pause music"),
-    BotCommand("resume", "Resume music"),
-    BotCommand("skip", "Skip song"),
-    BotCommand("stop", "Stop music"),
-    BotCommand("queue", "Show queue"),
-    BotCommand("volume", "Set volume"),
-    BotCommand("song", "Current song"),
-    BotCommand("help", "Show commands"),
-]
+calls = PyTgCalls(app)
 
 @app.on_message(filters.command("start"))
 async def start(_, message):
     await message.reply_text(
-        "🎵 Welcome to Music Bot!\n"
-        "Use /play followed by a song name."
+        "🎵 Music Bot Online!\n\n"
+        "Use /play song name"
     )
 
 @app.on_message(filters.command("help"))
 async def help_command(_, message):
     await message.reply_text(
-        "🎵 MUSIC BOT COMMANDS\n\n"
-        "/play - Play song\n"
+        "🎵 MUSIC COMMANDS\n\n"
+        "/play - Play music\n"
         "/pause - Pause\n"
         "/resume - Resume\n"
         "/skip - Skip\n"
@@ -55,11 +45,28 @@ async def help_command(_, message):
 
 async def main():
     await app.start()
-    await app.set_bot_commands(COMMANDS)
+    await calls.start()
 
-    logging.info("Music Bot is Online!")
+    commands = [
+        BotCommand("start", "Start bot"),
+        BotCommand("play", "Play music"),
+        BotCommand("pause", "Pause music"),
+        BotCommand("resume", "Resume music"),
+        BotCommand("skip", "Skip song"),
+        BotCommand("stop", "Stop music"),
+        BotCommand("queue", "Show queue"),
+        BotCommand("volume", "Set volume"),
+        BotCommand("song", "Current song"),
+        BotCommand("help", "Help"),
+    ]
+
+    await app.set_bot_commands(commands)
+
+    print("🎵 Music Bot Started!")
 
     await idle()
+
+    await calls.stop()
     await app.stop()
 
 if __name__ == "__main__":
