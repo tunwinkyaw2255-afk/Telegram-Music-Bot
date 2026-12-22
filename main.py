@@ -9,9 +9,9 @@ from pytgcalls import PyTgCalls
 
 logging.basicConfig(level=logging.INFO)
 
-API_ID = int(os.environ["API_ID"])
-API_HASH = os.environ["API_HASH"]
-BOT_TOKEN = os.environ["BOT_TOKEN"]
+API_ID = int(os.environ[38214597])
+API_HASH = os.environ[02de98b52b764e3161e1e30b34391e50]
+BOT_TOKEN = os.environ[9146145885:AAHpFUPDZUnCv1osrEsDKimsMN3N6fUOpoM]
 
 app = Client(
     "MusicBot",
