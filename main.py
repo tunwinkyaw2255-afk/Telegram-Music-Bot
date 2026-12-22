@@ -1,8 +1,9 @@
 
 import os
+import asyncio
 import logging
 
-from pyrogram import Client, filters
+from pyrogram import Client, filters, idle
 from pyrogram.types import BotCommand
 
 logging.basicConfig(level=logging.INFO)
@@ -19,6 +20,7 @@ app = Client(
 )
 
 COMMANDS = [
+    BotCommand("start", "Start Music Bot"),
     BotCommand("play", "Play a song"),
     BotCommand("pause", "Pause music"),
     BotCommand("resume", "Resume music"),
@@ -27,20 +29,20 @@ COMMANDS = [
     BotCommand("queue", "Show queue"),
     BotCommand("volume", "Set volume"),
     BotCommand("song", "Current song"),
-    BotCommand("help", "Show help"),
+    BotCommand("help", "Show commands"),
 ]
 
 @app.on_message(filters.command("start"))
 async def start(_, message):
     await message.reply_text(
-        "🎵 Welcome to Telegram Music Bot!\n\n"
+        "🎵 Welcome to Music Bot!\n"
         "Use /play followed by a song name."
     )
 
 @app.on_message(filters.command("help"))
 async def help_command(_, message):
     await message.reply_text(
-        "🎵 MUSIC COMMANDS\n\n"
+        "🎵 MUSIC BOT COMMANDS\n\n"
         "/play - Play song\n"
         "/pause - Pause\n"
         "/resume - Resume\n"
@@ -54,9 +56,11 @@ async def help_command(_, message):
 async def main():
     await app.start()
     await app.set_bot_commands(COMMANDS)
-    logging.info("Music Bot Started!")
-    await app.idle()
 
-import asyncio
+    logging.info("Music Bot is Online!")
 
-app.run()
+    await idle()
+    await app.stop()
+
+if __name__ == "__main__":
+    asyncio.run(main())
